@@ -59,7 +59,17 @@ public class SecurityConfig {
                 .permitAll()
                 .successHandler(roleBasedSuccessHandler())
             )
-            .logout(logout -> logout.permitAll());
+            .logout(logout -> logout.permitAll()            
+            		.logoutUrl("/logout")
+                    .logoutSuccessUrl("/login?logout")
+                    .invalidateHttpSession(true)
+                    .deleteCookies("JSESSIONID")
+            ).headers(headers -> headers
+                    .cacheControl(cache -> cache.disable()) // desactiva lo automático
+                    .defaultsDisabled()
+                    .cacheControl()
+            		);
+        
 
         return http.build();
     }
